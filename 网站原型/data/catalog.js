@@ -147,7 +147,7 @@ window.CATALOG = {
    "intro": "从入职到离职：合同怎么签、钱怎么算、工伤怎么认、社保怎么缴",
    "boards": 8,
    "points": 35,
-   "lessons": 9,
+   "lessons": 35,
    "real": 0
   },
   {
