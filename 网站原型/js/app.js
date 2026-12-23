@@ -21,8 +21,10 @@ window.App = (function () {
 
   function setNav(C) {
     const nav = document.getElementById('topnav');
+    const meta = C && Course.meta(C.id);
+    const lawLink = meta && meta.lawText ? `<a href="#/c/${C.id}/law" data-nav="law">法条</a>` : '';
     nav.innerHTML = C
-      ? `<a href="#/" data-nav="home">全部课程</a><a href="#/c/${C.id}/panel" data-nav="panel">${C.name}</a><a href="#/c/${C.id}/sheet" data-nav="sheet"><span class="long">考前一页纸</span><span class="short">一页纸</span></a>`
+      ? `<a href="#/" data-nav="home">全部课程</a><a href="#/c/${C.id}/panel" data-nav="panel">${C.name}</a>${lawLink}<a href="#/c/${C.id}/sheet" data-nav="sheet"><span class="long">考前一页纸</span><span class="short">一页纸</span></a>`
       : `<a href="#/" data-nav="home">全部课程</a>`;
     document.title = C ? `触类 · ${C.name}` : '触类';
   }
@@ -43,15 +45,16 @@ window.App = (function () {
       if (parts[0] === 'upload') { showView('upload'); Views.upload(); } else { showView('home'); Views.home(); }
       return;
     }
-    const [, cid, page, arg] = parts;
+    const [, cid, page, ...rest] = parts;
     let C;
     try { C = await Course.use(cid); } catch (e) { toast('没有找到这门课'); location.hash = '#/'; return; }
     if (my !== seq) return; // 期间又切了页面
     setNav(C);
     switch (page) {
-      case 'learn': showView('learn'); Learn.open(C, arg); break;
+      case 'learn': showView('learn'); Learn.open(C, rest[0]); break;
       case 'sheet': showView('sheet'); Views.sheet(C); break;
-      case 'summary': showView('panel'); Panel.show(C); Views.summary(C, arg); break;
+      case 'summary': showView('panel'); Panel.show(C); Views.summary(C, rest[0]); break;
+      case 'law': showView('law'); Law.page(rest[0], rest[1]); break;
       default: showView('panel'); Panel.show(C);
     }
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === (page === 'learn' || page === 'summary' || !page ? 'panel' : page)));

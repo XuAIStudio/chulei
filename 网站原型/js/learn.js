@@ -10,6 +10,8 @@ window.Learn = (function () {
   };
   let el, C, ctx = null;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 有法条数据时，把正文里的“第N条”变成可点的；没有就原样转义
+  const lk = s => window.Law ? Law.linkify(s) : esc(s);
   const href = (...p) => '#/c/' + C.id + (p.length ? '/' + p.join('/') : '');
 
   function reportBtn(sec) { return `<button class="rep" data-rep="${sec}">这里有问题</button>`; }
@@ -50,10 +52,15 @@ window.Learn = (function () {
     const crumb = `<nav class="crumb"><a href="#/">全部课程</a> › <a href="${href('panel')}">${esc(C.name)}</a> › <a href="${href('panel')}" data-focus="${b.id}">${esc(b.name)}</a> › <b>${esc(p.name)}</b></nav>`;
 
     if (!L) {
+      const refs = p.refs || [];
+      const lawBlock = (window.Law && refs.length)
+        ? refs.map(r => r.law ? `<div class="lw-blk"><div class="lw-t">${Law.chip(r)}</div><div class="lw">${Law.body(r)}</div></div>` : '').join('')
+        : '';
       el.innerHTML = `<div class="page narrow">${crumb}
         <h1 class="l-title">${esc(p.name)}</h1>
-        <div class="card"><div class="k-core">${esc(p.core)}</div>
+        <div class="card"><div class="k-core">${lk(p.core)}</div>
         <p class="law">出处：${esc(p.law)}${p.page ? `　|　课件第 ${p.page} 页` : ''}</p></div>
+        ${lawBlock ? `<section class="card sec"><div class="sec-h">条文原文</div>${lawBlock}</section>` : ''}
         <div class="notice">这个知识点还没有精讲内容（生活例子、案例和自测题）。每个板块先精讲了 1–2 个重点知识点，其余的以后补充。</div>
         <div class="row"><button class="btn" id="seenBtn">${status === 'grey' ? '看过了' : '回到面板'}</button>${nextBtn(pid)}</div></div>`;
       ctx = { pid };

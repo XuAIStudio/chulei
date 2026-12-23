@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/panel.css">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/law.css">
 </head>
 <body>
 <header class="top">
@@ -42,16 +43,21 @@
   <!-- 考前一页纸 -->
   <section class="view" id="v-sheet"></section>
 
+  <!-- 法条原文（只有部分课程有） -->
+  <section class="view" id="v-law"></section>
+
   <!-- 上传资料 -->
   <section class="view" id="v-upload"></section>
 </main>
 
+<div id="lawsheet" class="ls-wrap" hidden></div>
 <div id="toast" class="toast" hidden></div>
 
 <!-- 课程目录由 tools/build_data.py 生成；每门课的数据在点开时再加载 -->
 <script src="data/catalog.js"></script>
 <script src="js/store.js"></script>
 <script src="js/course.js"></script>
+<script src="js/law.js"></script>
 <script src="js/judge.js"></script>
 <script src="js/panel.js"></script>
 <script src="js/views.js"></script>

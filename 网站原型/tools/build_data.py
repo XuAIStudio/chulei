@@ -129,6 +129,10 @@ def stats(c):
     }
 
 
+def extra(cid):
+    return {'lawText': (OUT.parent / 'laws' / f'{cid}.js').exists()}
+
+
 def main():
     files = sorted(SRC.glob('*.json'))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -140,7 +144,7 @@ def main():
         except Exception as e:
             print(f'[{cid}] JSON 解析失败：{e}'); bad += 1; continue
         if only and cid not in only:
-            if (OUT / f'{cid}.js').exists(): catalog.append({**{k: c[k] for k in ('id', 'name', 'group', 'intro')}, **stats(c)})
+            if (OUT / f'{cid}.js').exists(): catalog.append({**{k: c[k] for k in ('id', 'name', 'group', 'intro')}, **stats(c), **extra(cid)})
             continue
         errs, warns = [], []
         if c.get('id') != cid: errs.append(f"id（{c.get('id')}）和文件名（{cid}）不一致")
@@ -155,7 +159,7 @@ def main():
             'window.COURSES = window.COURSES || {};\nCOURSES[' + json.dumps(cid) + '] = ' +
             json.dumps(c, ensure_ascii=False) + ';\n', encoding='utf-8')
         s = stats(c)
-        catalog.append({**{k: c[k] for k in ('id', 'name', 'group', 'intro')}, **s})
+        catalog.append({**{k: c[k] for k in ('id', 'name', 'group', 'intro')}, **s, **extra(cid)})
         print(f"[{cid}] ✓ {s['boards']} 板块 / {s['points']} 知识点 / {s['lessons']} 精讲 / 真实案例 {s['real']} 个")
     catalog.sort(key=lambda x: (GROUPS.index(x['group']) if x['group'] in GROUPS else 99, x['id']))
     (root / 'data/catalog.js').write_text(

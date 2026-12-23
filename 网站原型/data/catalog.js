@@ -18,7 +18,8 @@ window.CATALOG = {
    "boards": 8,
    "points": 38,
    "lessons": 8,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "fazhishi",
@@ -28,7 +29,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 21,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "xianfa",
@@ -38,7 +40,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 36,
    "lessons": 11,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "xingzheng",
@@ -47,8 +50,9 @@ window.CATALOG = {
    "intro": "政府能做什么、怎么做：基本原则、行政行为与许可、处罚、强制、信息公开。",
    "boards": 7,
    "points": 29,
-   "lessons": 7,
-   "real": 0
+   "lessons": 29,
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "xzss",
@@ -57,8 +61,9 @@ window.CATALOG = {
    "intro": "民告官的规则：哪些事能告、去哪告、谁告谁、怎么审、怎么判。",
    "boards": 10,
    "points": 48,
-   "lessons": 17,
-   "real": 0
+   "lessons": 48,
+   "real": 0,
+   "lawText": true
   },
   {
    "id": "minfa",
@@ -68,7 +73,8 @@ window.CATALOG = {
    "boards": 8,
    "points": 32,
    "lessons": 8,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "shangfa",
@@ -78,7 +84,8 @@ window.CATALOG = {
    "boards": 8,
    "points": 33,
    "lessons": 8,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "zhichan",
@@ -88,7 +95,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 35,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "xingfa",
@@ -98,7 +106,8 @@ window.CATALOG = {
    "boards": 10,
    "points": 42,
    "lessons": 12,
-   "real": 2
+   "real": 2,
+   "lawText": false
   },
   {
    "id": "minsu",
@@ -108,7 +117,8 @@ window.CATALOG = {
    "boards": 8,
    "points": 36,
    "lessons": 8,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "xingsu",
@@ -118,7 +128,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 31,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "huanjing",
@@ -128,7 +139,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 31,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "jingjifa",
@@ -138,7 +150,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 25,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "laodong",
@@ -148,7 +161,8 @@ window.CATALOG = {
    "boards": 8,
    "points": 35,
    "lessons": 35,
-   "real": 0
+   "real": 0,
+   "lawText": false
   },
   {
    "id": "guojifa",
@@ -158,7 +172,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 31,
    "lessons": 7,
-   "real": 4
+   "real": 4,
+   "lawText": false
   },
   {
    "id": "guojijingji",
@@ -168,7 +183,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 28,
    "lessons": 9,
-   "real": 3
+   "real": 3,
+   "lawText": false
   },
   {
    "id": "guosi",
@@ -178,7 +194,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 26,
    "lessons": 8,
-   "real": 4
+   "real": 4,
+   "lawText": false
   },
   {
    "id": "zhiye",
@@ -188,7 +205,8 @@ window.CATALOG = {
    "boards": 7,
    "points": 29,
    "lessons": 7,
-   "real": 0
+   "real": 0,
+   "lawText": false
   }
  ]
 };
